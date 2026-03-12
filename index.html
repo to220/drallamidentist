@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title id="site-title">Dr. Allami Noureddine — Dentiste | Bab Ezzouar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN SYSTEM — Teal & Slate Blue Dental Theme
+═══════════════════════════════════════════════ */
+:root {
+  --teal:       #0A8A7A;
+  --teal-d:     #076D60;
+  --teal-l:     #12B0A0;
+  --teal-pale:  #E6F7F5;
+  --teal-glow:  rgba(10,138,122,.12);
+  --blue:       #1E3A5F;
+  --blue-m:     #2D5A8E;
+  --blue-l:     #4A7AB5;
+  --blue-pale:  #EEF3FA;
+  --rose:       #E85D75;
+  --white:      #FFFFFF;
+  --off:        #F7FAFB;
+  --slate:      #F0F4F8;
+  --border:     #E2EAF0;
+  --text:       #1A2B3C;
+  --text-m:     #4A6070;
+  --text-l:     #8A9EAE;
+  --shadow:     0 4px 24px rgba(30,58,95,.08);
+  --shadow-lg:  0 12px 48px rgba(30,58,95,.14);
+  --radius:     12px;
+  --radius-sm:  8px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+img{max-width:100%;height:auto;}
+a{text-decoration:none;}
+
+/* ═══════════ SCROLLBAR ═══════════ */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#f1f1f1;}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px;}
+
+/* ═══════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════ */
+#navbar {
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+#navbar.scrolled{box-shadow:var(--shadow);}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2rem;
+}
+.nav-brand{display:flex;align-items:center;gap:.7rem;}
+.nav-brand-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.1rem;flex-shrink:0;
+}
+.nav-brand-text{line-height:1.2;}
+.nav-brand-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--blue);}
+.nav-brand-sub{font-size:.68rem;color:var(--text-l);letter-spacing:.05em;}
+.nav-links{display:flex;align-items:center;gap:.25rem;list-style:none;}
+.nav-links a{
+  padding:.5rem .9rem;font-size:.85rem;font-weight:500;
+  color:var(--text-m);border-radius:var(--radius-sm);
+  transition:all .2s;
+}
+.nav-links a:hover{color:var(--teal);background:var(--teal-glow);}
+.nav-btn{
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:#fff !important;padding:.55rem 1.3rem !important;
+  border-radius:var(--radius-sm) !important;
+  box-shadow:0 4px 14px rgba(10,138,122,.3);
+  transition:transform .2s,box-shadow .2s !important;
+}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,138,122,.4) !important;background:linear-gradient(135deg,var(--teal-l),var(--teal)) !important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.4rem;border:none;background:none;}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+.mobile-menu{
+  display:none;position:absolute;top:100%;left:0;right:0;
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:1rem 1.5rem;flex-direction:column;gap:.25rem;
+  box-shadow:var(--shadow);
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{padding:.6rem .8rem;color:var(--text-m);border-radius:var(--radius-sm);font-size:.9rem;}
+.mobile-menu a:hover{background:var(--teal-pale);color:var(--teal);}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  padding-top:72px;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:4rem 3rem 4rem 5rem;position:relative;
+}
+.hero-left::before{
+  content:'';position:absolute;top:-100px;left:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,var(--teal-glow),transparent 70%);
+  pointer-events:none;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--teal-pale);color:var(--teal);
+  padding:.4rem 1rem;border-radius:999px;
+  font-size:.75rem;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:1.5rem;
+  border:1px solid rgba(10,138,122,.15);
+  width:fit-content;
+}
+.hero-pill span{width:6px;height:6px;background:var(--teal);border-radius:50%;display:inline-block;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,4.5vw,4rem);
+  font-weight:700;line-height:1.12;
+  color:var(--blue);margin-bottom:1.4rem;
+}
+.hero-h1 em{font-style:italic;color:var(--teal);}
+.hero-p{font-size:1rem;line-height:1.75;color:var(--text-m);max-width:440px;margin-bottom:2.2rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.8rem;border-radius:var(--radius-sm);
+  font-size:.88rem;font-weight:600;cursor:pointer;
+  border:none;transition:all .25s;font-family:'Outfit',sans-serif;
+}
+.btn-teal{
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:#fff;box-shadow:0 6px 20px rgba(10,138,122,.3);
+}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(10,138,122,.4);}
+.btn-outline{
+  background:#fff;color:var(--teal);
+  border:2px solid var(--teal);
+}
+.btn-outline:hover{background:var(--teal-pale);}
+.hero-trust{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-top:2.5rem;padding-top:2rem;
+  border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.trust-item{display:flex;align-items:center;gap:.5rem;}
+.trust-icon{font-size:1.2rem;}
+.trust-val{font-weight:700;color:var(--blue);font-size:1.05rem;}
+.trust-lbl{font-size:.72rem;color:var(--text-l);line-height:1.3;}
+.trust-sep{width:1px;height:36px;background:var(--border);}
+
+.hero-right{
+  position:relative;background:linear-gradient(160deg,var(--blue) 0%,var(--blue-m) 60%,var(--teal-d) 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-visual-content{position:relative;z-index:1;text-align:center;padding:3rem;}
+.hero-big-icon{font-size:5rem;margin-bottom:1rem;filter:drop-shadow(0 8px 24px rgba(0,0,0,.3));}
+.hero-visual-tag{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:#fff;font-weight:600;margin-bottom:.5rem;
+}
+.hero-visual-sub{color:rgba(255,255,255,.6);font-size:.9rem;}
+.hero-img-wrap{
+  width:100%;height:100%;position:absolute;inset:0;
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.hero-card{
+  position:absolute;bottom:2.5rem;left:-1rem;
+  background:#fff;border-radius:var(--radius);
+  padding:1.2rem 1.5rem;
+  box-shadow:0 16px 40px rgba(0,0,0,.2);
+  min-width:220px;
+}
+.hero-card-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;}
+.hero-card-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1rem;flex-shrink:0;
+}
+.hero-card-name{font-weight:700;font-size:.88rem;color:var(--blue);line-height:1.2;}
+.hero-card-role{font-size:.72rem;color:var(--text-l);}
+.hero-card-stars{color:#F5A623;font-size:.85rem;letter-spacing:1px;}
+.hero-card-note{font-size:.75rem;color:var(--text-m);margin-top:.3rem;}
+.hero-floating-badge{
+  position:absolute;top:2.5rem;right:-1rem;
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:#fff;border-radius:var(--radius);
+  padding:1rem 1.3rem;text-align:center;
+  box-shadow:0 8px 24px rgba(10,138,122,.4);
+}
+.floating-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1;}
+.floating-lbl{font-size:.68rem;opacity:.8;letter-spacing:.05em;text-transform:uppercase;}
+
+/* ═══════════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════════ */
+.section{padding:6rem 2rem;}
+.section-inner{max-width:1280px;margin:0 auto;}
+.section-label{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:var(--teal-pale);color:var(--teal);
+  padding:.35rem .9rem;border-radius:999px;
+  font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:1rem;border:1px solid rgba(10,138,122,.12);
+}
+.section-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:700;color:var(--blue);line-height:1.2;
+  margin-bottom:1rem;
+}
+.section-sub{font-size:.95rem;color:var(--text-m);line-height:1.7;max-width:520px;}
+
+/* SERVICES */
+#services{background:var(--off);}
+.services-head{text-align:center;margin-bottom:3.5rem;}
+.services-head .section-sub{margin:0 auto;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.svc-card{
+  background:#fff;border-radius:var(--radius);
+  padding:2rem;border:1px solid var(--border);
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--blue-m));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent;}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-icon{
+  width:52px;height:52px;border-radius:var(--radius-sm);
+  background:var(--teal-pale);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.2rem;
+}
+.svc-title{font-weight:700;color:var(--blue);margin-bottom:.6rem;font-size:1rem;}
+.svc-desc{font-size:.85rem;color:var(--text-m);line-height:1.7;}
+.svc-num{
+  position:absolute;bottom:1.2rem;right:1.5rem;
+  font-family:'Playfair Display',serif;font-size:2.5rem;
+  font-weight:700;color:var(--border);line-height:1;
+}
+
+/* ABOUT */
+#about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-img-wrap{
+  background:linear-gradient(160deg,var(--blue),var(--teal-d));
+  border-radius:24px;overflow:hidden;
+  aspect-ratio:4/5;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.about-img-placeholder{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1rem;color:rgba(255,255,255,.5);
+  padding:2rem;text-align:center;
+  font-family:'Playfair Display',serif;font-size:1rem;
+}
+.about-badge{
+  position:absolute;bottom:2rem;right:-1.5rem;
+  background:#fff;border-radius:var(--radius);
+  padding:1.2rem 1.5rem;
+  box-shadow:var(--shadow-lg);
+  border-left:4px solid var(--teal);
+}
+.ab-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--teal);line-height:1;}
+.ab-lbl{font-size:.75rem;color:var(--text-l);margin-top:.2rem;}
+.about-features{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.about-feat{
+  display:flex;align-items:flex-start;gap:.9rem;
+  padding:1rem;background:var(--off);border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+}
+.af-icon{
+  width:38px;height:38px;border-radius:var(--radius-sm);
+  background:var(--teal-pale);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.af-title{font-weight:600;font-size:.88rem;color:var(--blue);margin-bottom:.2rem;}
+.af-desc{font-size:.8rem;color:var(--text-m);line-height:1.5;}
+.about-contact-row{
+  display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;
+}
+.aco-item{
+  display:flex;align-items:center;gap:.6rem;
+  background:var(--off);border-radius:var(--radius-sm);
+  padding:.7rem 1rem;border:1px solid var(--border);flex:1;min-width:160px;
+}
+.aco-icon{color:var(--teal);font-size:1rem;}
+.aco-val{font-size:.82rem;font-weight:600;color:var(--blue);}
+.aco-lbl{font-size:.68rem;color:var(--text-l);}
+a.aco-item{cursor:pointer;transition:all .2s;}
+a.aco-item:hover{background:var(--teal-pale);border-color:var(--teal);}
+a.bi-contact-item{cursor:pointer;transition:all .2s;}
+a.bi-contact-item:hover .bi-ci-val{color:var(--teal);}
+
+/* REVIEWS */
+#reviews{background:linear-gradient(160deg,var(--blue) 0%,var(--blue-m) 100%);}
+#reviews .section-h2{color:#fff;}
+#reviews .section-label{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.15);}
+.reviews-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.rating-block{display:flex;align-items:center;gap:1.5rem;}
+.rating-big{
+  font-family:'Playfair Display',serif;font-size:5rem;
+  font-weight:700;color:var(--teal-l);line-height:1;
+}
+.rating-stars{color:#F5A623;font-size:1.2rem;margin-bottom:.3rem;}
+.rating-sub{color:rgba(255,255,255,.5);font-size:.82rem;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.rev-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius);padding:1.8rem;backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.rev-card:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+.rev-top{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;}
+.rev-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--blue-l));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:1rem;flex-shrink:0;
+}
+.rev-name{font-weight:600;color:#fff;font-size:.9rem;}
+.rev-date{font-size:.72rem;color:rgba(255,255,255,.45);}
+.rev-stars{color:#F5A623;font-size:.82rem;margin-top:.2rem;}
+.rev-text{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.7;font-style:italic;}
+
+/* ═══════════════════════════════════════════════
+   BOOKING SECTION — PATIENT FACING
+═══════════════════════════════════════════════ */
+#booking{background:var(--off);}
+.booking-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+.booking-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:600;color:var(--blue);
+  margin-bottom:1rem;
+}
+.booking-info p{font-size:.9rem;color:var(--text-m);line-height:1.75;margin-bottom:1.5rem;}
+.bi-steps{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem;}
+.bi-step{display:flex;align-items:flex-start;gap:1rem;}
+.bi-step-num{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;margin-top:.1rem;
+}
+.bi-step-title{font-weight:600;font-size:.88rem;color:var(--blue);margin-bottom:.2rem;}
+.bi-step-desc{font-size:.8rem;color:var(--text-m);line-height:1.5;}
+.bi-contact{
+  margin-top:2.5rem;padding:1.5rem;
+  background:#fff;border-radius:var(--radius);
+  border:1px solid var(--border);
+}
+.bi-contact-title{font-weight:700;font-size:.88rem;color:var(--blue);margin-bottom:1rem;}
+.bi-contact-item{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;}
+.bi-contact-item:last-child{margin-bottom:0;}
+.bi-ci-icon{
+  width:34px;height:34px;border-radius:var(--radius-sm);
+  background:var(--teal-pale);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;
+}
+.bi-ci-val{font-size:.85rem;font-weight:600;color:var(--blue);}
+.bi-ci-lbl{font-size:.7rem;color:var(--text-l);}
+
+/* BOOKING FORM CARD */
+.booking-form-card{
+  background:#fff;border-radius:20px;
+  padding:2.5rem;border:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+}
+.bfc-header{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:2rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.bfc-icon{
+  width:50px;height:50px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.3rem;flex-shrink:0;
+}
+.bfc-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--blue);}
+.bfc-sub{font-size:.78rem;color:var(--text-l);margin-top:.2rem;}
+
+/* FORM PROGRESS */
+.form-progress{
+  display:flex;align-items:center;margin-bottom:2rem;
+}
+.fp-step{
+  display:flex;flex-direction:column;align-items:center;
+  flex:1;position:relative;
+}
+.fp-step:not(:last-child)::after{
+  content:'';position:absolute;top:14px;left:60%;right:-40%;
+  height:2px;background:var(--border);z-index:0;
+}
+.fp-step.done:not(:last-child)::after{background:var(--teal);}
+.fp-dot{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--border);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;color:var(--text-l);
+  position:relative;z-index:1;transition:all .3s;
+}
+.fp-step.active .fp-dot{border-color:var(--teal);background:var(--teal);color:#fff;}
+.fp-step.done .fp-dot{border-color:var(--teal);background:var(--teal);color:#fff;}
+.fp-lbl{font-size:.65rem;color:var(--text-l);margin-top:.4rem;text-align:center;font-weight:500;}
+.fp-step.active .fp-lbl{color:var(--teal);}
+
+/* FORM STEPS */
+.form-step{display:none;}
+.form-step.active{display:block;}
+.fg{margin-bottom:1.2rem;}
+.fg label{
+  display:block;font-size:.72rem;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text-m);margin-bottom:.5rem;
+}
+.fg label span.req{color:var(--rose);}
+.fi{
+  width:100%;padding:.85rem 1.1rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  background:#fff;color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:.92rem;
+  outline:none;transition:all .25s;
+  -webkit-appearance:none;
+}
+.fi:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.fi::placeholder{color:var(--text-l);}
+textarea.fi{resize:vertical;min-height:90px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;gap:1rem;}
+.btn-prev{
+  background:none;border:1.5px solid var(--border);
+  color:var(--text-m);padding:.75rem 1.5rem;
+  border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;
+  font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.btn-prev:hover{border-color:var(--teal);color:var(--teal);}
+.btn-next{
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:#fff;border:none;padding:.75rem 1.8rem;
+  border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;
+  font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .2s;flex:1;
+  box-shadow:0 4px 14px rgba(10,138,122,.25);
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,138,122,.35);}
+
+/* SERVICE PICKER */
+.service-picker{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.svc-opt{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:.8rem .9rem;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.82rem;font-weight:500;color:var(--text-m);
+}
+.svc-opt:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-pale);}
+.svc-opt.selected{border-color:var(--teal);background:var(--teal-pale);color:var(--teal);}
+.svc-opt-icon{font-size:1.1rem;}
+.svc-opt-check{
+  margin-left:auto;width:18px;height:18px;border-radius:50%;
+  border:2px solid var(--border);display:flex;align-items:center;
+  justify-content:center;font-size:.65rem;color:#fff;
+  transition:all .2s;flex-shrink:0;
+}
+.svc-opt.selected .svc-opt-check{background:var(--teal);border-color:var(--teal);}
+
+/* TIME SLOTS */
+.time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;}
+.ts{
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:.55rem;text-align:center;cursor:pointer;
+  font-size:.78rem;font-weight:600;color:var(--text-m);
+  transition:all .2s;
+}
+.ts:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-pale);}
+.ts.selected{background:var(--teal);border-color:var(--teal);color:#fff;}
+.ts.taken{background:var(--slate);color:var(--text-l);cursor:not-allowed;border-color:var(--border);}
+
+/* SUCCESS STATE */
+.form-success{
+  display:none;text-align:center;padding:2rem 1rem;
+}
+.success-icon{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:#fff;margin:0 auto 1.5rem;
+  animation:scaleIn .4s ease-out;
+}
+@keyframes scaleIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.success-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--blue);margin-bottom:.6rem;}
+.success-sub{font-size:.9rem;color:var(--text-m);line-height:1.7;margin-bottom:1.5rem;}
+.success-ref{
+  display:inline-block;
+  background:var(--teal-pale);color:var(--teal);
+  padding:.4rem 1rem;border-radius:999px;
+  font-size:.8rem;font-weight:700;border:1px solid rgba(10,138,122,.2);
+}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer{
+  background:var(--blue);color:rgba(255,255,255,.5);
+  padding:3rem 2rem;
+}
+.footer-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.footer-brand{display:flex;align-items:center;gap:.8rem;}
+.footer-brand-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.7);font-size:1rem;
+}
+.footer-brand-name{font-family:'Playfair Display',serif;color:#fff;font-size:.95rem;}
+.footer-brand-sub{font-size:.7rem;color:rgba(255,255,255,.4);}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{font-size:.8rem;color:rgba(255,255,255,.45);transition:color .2s;}
+.footer-links a:hover{color:var(--teal-l);}
+.footer-copy{font-size:.75rem;}
+
+/* ═══════════════════════════════════════════════
+   ADMIN BUTTON
+═══════════════════════════════════════════════ */
+#admin-fab{
+  position:fixed;bottom:2rem;right:2rem;z-index:800;
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--blue-m));
+  color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;box-shadow:0 8px 24px rgba(30,58,95,.35);
+  transition:all .25s;
+}
+#admin-fab:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(30,58,95,.45);}
+#admin-fab-label{
+  position:fixed;bottom:2.3rem;right:5rem;z-index:800;
+  background:var(--blue);color:#fff;
+  padding:.35rem .8rem;border-radius:6px;font-size:.72rem;font-weight:600;
+  letter-spacing:.04em;pointer-events:none;
+  box-shadow:var(--shadow);white-space:nowrap;
+  opacity:0;transition:opacity .2s;
+}
+#admin-fab:hover ~ #admin-fab-label{opacity:1;}
+
+/* ═══════════════════════════════════════════════
+   ADMIN OVERLAY
+═══════════════════════════════════════════════ */
+#adm-overlay{
+  position:fixed;inset:0;z-index:9999;
+  display:none;background:#EEF3FA;
+  font-family:'Outfit',sans-serif;
+}
+#adm-overlay.show{display:flex;flex-direction:column;}
+
+/* ADM LOGIN */
+#adm-login{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(160deg,var(--blue) 0%,var(--blue-m) 60%,var(--teal-d) 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+#adm-login::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+.login-card{
+  position:relative;z-index:1;
+  background:#fff;border-radius:20px;
+  padding:3rem;width:100%;max-width:420px;
+  box-shadow:0 24px 64px rgba(0,0,0,.2);
+}
+.lc-logo{
+  display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem;
+}
+.lc-logo-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.3rem;
+}
+.lc-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--blue);}
+.lc-sub{font-size:.8rem;color:var(--text-l);margin-bottom:2rem;margin-left:56px;}
+.lc-field{margin-bottom:1.1rem;}
+.lc-field label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-m);margin-bottom:.45rem;}
+.lc-input{
+  width:100%;padding:.85rem 1rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif;font-size:.92rem;
+  color:var(--text);outline:none;transition:all .25s;background:#fff;
+}
+.lc-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.lc-btn{
+  width:100%;padding:.9rem;margin-top:.5rem;
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:#fff;border:none;border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 14px rgba(10,138,122,.3);
+}
+.lc-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,138,122,.4);}
+.lc-error{color:var(--rose);font-size:.8rem;margin-top:.8rem;display:none;text-align:center;}
+.lc-close{
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(255,255,255,.15);border:none;
+  color:#fff;width:36px;height:36px;border-radius:50%;
+  cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;z-index:2;
+}
+.lc-close:hover{background:rgba(255,255,255,.25);}
+
+/* ADM LAYOUT */
+#adm-panel{
+  display:none;width:100%;height:100%;
+  flex-direction:row;overflow:hidden;
+}
+#adm-panel.show{display:flex;}
+
+/* ADM SIDEBAR */
+.adm-sb{
+  width:260px;flex-shrink:0;height:100vh;
+  background:#fff;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.adm-sb-head{
+  padding:1.5rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.8rem;
+}
+.adm-sb-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--blue-m));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1rem;flex-shrink:0;
+}
+.adm-sb-title{font-weight:700;font-size:.92rem;color:var(--blue);}
+.adm-sb-sub{font-size:.68rem;color:var(--text-l);margin-top:.1rem;}
+.adm-nav{flex:1;overflow-y:auto;padding:.8rem 0;}
+.adm-nav-section{
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-l);
+  padding:.4rem 1.5rem;margin-top:.5rem;
+}
+.adm-ni{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.72rem 1.5rem;cursor:pointer;
+  font-size:.85rem;font-weight:500;color:var(--text-m);
+  transition:all .2s;position:relative;
+  border-left:3px solid transparent;margin:1px 0;
+}
+.adm-ni:hover{color:var(--teal);background:var(--teal-pale);}
+.adm-ni.active{color:var(--teal);background:var(--teal-pale);border-left-color:var(--teal);font-weight:600;}
+.adm-ni-icon{font-size:1rem;width:20px;text-align:center;}
+.adm-ni-badge{
+  margin-left:auto;background:var(--rose);color:#fff;
+  padding:.15rem .5rem;border-radius:999px;font-size:.65rem;font-weight:700;
+}
+.adm-sb-foot{
+  padding:1.2rem 1.5rem;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.adm-view-btn{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.65rem;background:var(--teal-pale);color:var(--teal);
+  border-radius:var(--radius-sm);font-size:.8rem;font-weight:600;
+  cursor:pointer;border:1px solid rgba(10,138,122,.15);transition:all .2s;
+}
+.adm-view-btn:hover{background:var(--teal);color:#fff;}
+.adm-logout-btn{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.65rem;background:#fff;color:var(--text-m);
+  border-radius:var(--radius-sm);font-size:.8rem;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);transition:all .2s;
+}
+.adm-logout-btn:hover{border-color:var(--rose);color:var(--rose);}
+
+/* ADM MAIN */
+.adm-main{flex:1;display:flex;flex-direction:column;overflow:hidden;height:100vh;}
+.adm-topbar{
+  padding:1rem 2rem;background:#fff;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.adm-topbar-left{display:flex;flex-direction:column;}
+.adm-page-title{font-weight:700;font-size:1.1rem;color:var(--blue);}
+.adm-page-sub{font-size:.75rem;color:var(--text-l);margin-top:.1rem;}
+.adm-topbar-right{display:flex;align-items:center;gap:.8rem;}
+.adm-save{
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));
+  color:#fff;border:none;padding:.65rem 1.5rem;
+  border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 14px rgba(10,138,122,.25);
+  display:flex;align-items:center;gap:.5rem;
+}
+.adm-save:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,138,122,.35);}
+.adm-saved{color:var(--teal);font-size:.8rem;font-weight:600;display:none;align-items:center;gap:.3rem;}
+.adm-content{flex:1;overflow-y:auto;padding:2rem;}
+
+/* ADM TABS */
+.adm-tab{display:none;}
+.adm-tab.show{display:block;}
+
+/* ADM CARDS */
+.ac{
+  background:#fff;border-radius:var(--radius);
+  border:1px solid var(--border);padding:1.8rem;
+  margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(30,58,95,.04);
+}
+.ac-title{
+  font-weight:700;font-size:.92rem;color:var(--blue);
+  margin-bottom:1.4rem;padding-bottom:.9rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.6rem;
+}
+.ac-title-icon{
+  width:28px;height:28px;border-radius:6px;
+  background:var(--teal-pale);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+}
+.afield{margin-bottom:1.1rem;}
+.afield label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-m);margin-bottom:.45rem;}
+.ai,.at,.asel{
+  width:100%;padding:.8rem 1rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif;font-size:.88rem;color:var(--text);
+  outline:none;transition:all .2s;background:#fff;
+}
+.ai:focus,.at:focus,.asel:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-glow);}
+.at{resize:vertical;min-height:80px;}
+.ag2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.ag3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+
+/* STATS CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
+.sc{
+  background:#fff;border-radius:var(--radius);
+  border:1px solid var(--border);padding:1.4rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 2px 8px rgba(30,58,95,.04);
+}
+.sc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+}
+.sc.teal::after{background:linear-gradient(90deg,var(--teal),var(--teal-l));}
+.sc.blue::after{background:linear-gradient(90deg,var(--blue),var(--blue-l));}
+.sc.rose::after{background:linear-gradient(90deg,var(--rose),#F5A623);}
+.sc.green::after{background:linear-gradient(90deg,#22C55E,#16A34A);}
+.sc-icon{font-size:1.6rem;margin-bottom:.6rem;}
+.sc-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--blue);line-height:1;margin-bottom:.2rem;}
+.sc-lbl{font-size:.75rem;color:var(--text-l);font-weight:500;}
+.sc-trend{font-size:.72rem;color:#22C55E;font-weight:600;margin-top:.3rem;}
+
+/* APPOINTMENTS TABLE */
+.apt-toolbar{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.2rem;flex-wrap:wrap;
+}
+.apt-search{
+  flex:1;min-width:200px;padding:.65rem 1rem;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif;font-size:.85rem;color:var(--text);outline:none;
+  transition:border-color .2s;background:#fff;
+}
+.apt-search:focus{border-color:var(--teal);}
+.apt-filter{
+  padding:.65rem 1rem;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;
+  font-size:.82rem;color:var(--text-m);outline:none;background:#fff;cursor:pointer;
+}
+.apt-filter:focus{border-color:var(--teal);}
+.apt-date-filter{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--teal-pale);border:1px solid rgba(10,138,122,.2);
+  border-radius:var(--radius-sm);padding:.4rem .8rem;
+}
+.apt-date-filter label{font-size:.72rem;color:var(--teal);font-weight:600;white-space:nowrap;}
+.apt-date-filter input{
+  border:none;background:transparent;font-family:'Outfit',sans-serif;
+  font-size:.82rem;color:var(--teal);outline:none;cursor:pointer;
+}
+.apt-table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;}
+thead{background:var(--slate);}
+thead th{
+  padding:.85rem 1rem;text-align:left;font-size:.72rem;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text-m);border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+tbody tr{
+  border-bottom:1px solid var(--border);transition:background .15s;
+}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--off);}
+tbody td{padding:.9rem 1rem;font-size:.85rem;color:var(--text);vertical-align:middle;}
+.apt-name{font-weight:600;color:var(--blue);}
+.apt-time{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--blue-pale);color:var(--blue-m);
+  padding:.25rem .6rem;border-radius:5px;font-size:.78rem;font-weight:600;
+}
+.apt-svc{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--teal-pale);color:var(--teal-d);
+  padding:.25rem .65rem;border-radius:5px;font-size:.78rem;font-weight:500;
+}
+.apt-badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.25rem .7rem;border-radius:999px;font-size:.72rem;font-weight:600;
+}
+.apt-badge.new{background:#FFF3CD;color:#856404;}
+.apt-badge.confirmed{background:#D1FAE5;color:#065F46;}
+.apt-badge.done{background:#E0E7FF;color:#3730A3;}
+.apt-badge.cancelled{background:#FEE2E2;color:#991B1B;}
+.apt-actions{display:flex;gap:.4rem;}
+.apt-act{
+  width:30px;height:30px;border-radius:6px;border:1px solid var(--border);
+  background:#fff;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:.8rem;transition:all .2s;
+}
+.apt-act:hover{border-color:var(--teal);background:var(--teal-pale);}
+.apt-act.danger:hover{border-color:var(--rose);background:#FEE2E2;}
+.apt-empty{
+  text-align:center;padding:3rem;color:var(--text-l);
+  font-size:.9rem;
+}
+.apt-empty-icon{font-size:2.5rem;margin-bottom:.5rem;}
+
+/* DETAIL MODAL */
+.apt-detail-modal{
+  display:none;position:fixed;inset:0;z-index:10001;
+  background:rgba(10,20,40,.5);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;
+}
+.apt-detail-modal.show{display:flex;}
+.adm-modal-card{
+  background:#fff;border-radius:20px;padding:2rem;
+  width:100%;max-width:520px;box-shadow:0 24px 64px rgba(0,0,0,.2);
+  position:relative;max-height:90vh;overflow-y:auto;
+}
+.amc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.amc-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue);font-weight:600;}
+.amc-close{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:#fff;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:1rem;color:var(--text-m);transition:all .2s;
+}
+.amc-close:hover{background:var(--rose);color:#fff;border-color:var(--rose);}
+.amc-body{display:flex;flex-direction:column;gap:.8rem;}
+.amc-row{display:flex;gap:.6rem;flex-wrap:wrap;}
+.amc-field{
+  flex:1;min-width:140px;background:var(--off);
+  border-radius:var(--radius-sm);padding:.8rem 1rem;
+  border:1px solid var(--border);
+}
+.amc-field label{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-l);display:block;margin-bottom:.25rem;}
+.amc-field span{font-size:.88rem;font-weight:600;color:var(--blue);}
+.amc-status-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;}
+.status-btn{
+  padding:.45rem 1rem;border-radius:999px;font-size:.78rem;font-weight:600;
+  cursor:pointer;border:1.5px solid transparent;transition:all .2s;
+  font-family:'Outfit',sans-serif;
+}
+.status-btn.new{background:#FFF3CD;color:#856404;border-color:#FCD34D;}
+.status-btn.confirmed{background:#D1FAE5;color:#065F46;border-color:#34D399;}
+.status-btn.done{background:#E0E7FF;color:#3730A3;border-color:#818CF8;}
+.status-btn.cancelled{background:#FEE2E2;color:#991B1B;border-color:#FCA5A5;}
+.status-btn.active-status{transform:scale(1.05);box-shadow:0 2px 8px rgba(0,0,0,.15);}
+
+/* ADM ITEM CARDS */
+.adm-item{
+  background:var(--off);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:1.2rem;
+  margin-bottom:.8rem;
+}
+.adm-item-top{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:.9rem;
+}
+.adm-item-label{font-size:.8rem;font-weight:700;color:var(--blue);}
+.adm-del{
+  padding:.3rem .7rem;border-radius:5px;font-size:.72rem;font-weight:600;
+  background:#fff;border:1px solid var(--border);color:var(--text-m);
+  cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;
+}
+.adm-del:hover{background:var(--rose);color:#fff;border-color:var(--rose);}
+.adm-add{
+  width:100%;padding:.8rem;
+  background:#fff;border:1.5px dashed var(--border);
+  border-radius:var(--radius-sm);color:var(--text-l);
+  font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.adm-add:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-pale);}
+
+/* IMAGE UPLOAD */
+.img-drop{
+  border:2px dashed var(--border);border-radius:var(--radius);
+  padding:2rem;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;overflow:hidden;
+  background:var(--off);
+}
+.img-drop:hover{border-color:var(--teal);background:var(--teal-pale);}
+.img-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.img-drop-icon{font-size:2rem;margin-bottom:.5rem;}
+.img-drop-txt{font-size:.85rem;color:var(--text-m);font-weight:500;}
+.img-drop-hint{font-size:.72rem;color:var(--text-l);margin-top:.3rem;}
+.img-preview-wrap{margin-top:1rem;display:none;}
+.img-preview-wrap img{max-height:160px;border-radius:var(--radius-sm);border:1px solid var(--border);}
+
+/* COLOR PICKER ROW */
+.color-row{display:flex;align-items:center;gap:.8rem;}
+input[type=color]{
+  width:44px;height:36px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;padding:2px;background:#fff;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .services-grid,.reviews-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .adm-sb{width:220px;}
+}
+@media(max-width:768px){
+  .nav-inner{padding:.8rem 1.2rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  #hero{grid-template-columns:1fr;}
+  .hero-right{min-height:320px;order:-1;}
+  .hero-left{padding:2.5rem 1.5rem;}
+  .hero-floating-badge,.hero-card{display:none;}
+  .section{padding:4rem 1.2rem;}
+  .about-grid,.booking-grid{grid-template-columns:1fr;}
+  .services-grid,.reviews-grid{grid-template-columns:1fr;}
+  .fg-row,.ag2,.ag3{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .time-slots{grid-template-columns:repeat(3,1fr);}
+  .service-picker{grid-template-columns:1fr;}
+  .adm-sb{display:none;}
+  footer .footer-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NETLIFY FORM — required for Netlify to detect and capture submissions ═══ -->
+<form name="rendez-vous" netlify hidden>
+  <input type="hidden" name="form-name" value="rendez-vous"/>
+  <input name="Reference"/><input name="Prenom"/><input name="Nom"/>
+  <input name="Telephone"/><input name="Email"/><input name="Age"/>
+  <input name="Service"/><input name="Date"/><input name="Heure"/>
+  <input name="Preference"/><textarea name="Message"></textarea>
+  <input name="Soumis_le"/>
+</form>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🦷</div>
+      <div class="nav-brand-text">
+        <div class="nav-brand-name">Dr. Allami Noureddine</div>
+        <div class="nav-brand-sub">Chirurgien Dentiste · Bab Ezzouar</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">À Propos</a></li>
+      <li><a href="#reviews">Avis</a></li>
+      <li><a href="#booking" class="nav-btn">📅 Prendre RDV</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#about" onclick="closeMobile()">À Propos</a>
+    <a href="#reviews" onclick="closeMobile()">Avis</a>
+    <a href="#booking" onclick="closeMobile()" style="color:var(--teal);font-weight:600;">📅 Prendre RDV</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-pill"><span></span><span id="pub-badge">Cabinet Dentaire — Bab Ezzouar</span></div>
+    <h1 class="hero-h1" id="pub-h1">Votre sourire,<br/>notre <em>passion</em></h1>
+    <p class="hero-p" id="pub-desc">Bienvenue dans le cabinet du Dr. Allami Noureddine, dentiste reconnu à Bab Ezzouar. Des soins dentaires de haute qualité dans un environnement calme et professionnel.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-teal" id="pub-cta1">📅 Prendre Rendez-vous</a>
+      <a href="#services" class="btn btn-outline" id="pub-cta2">Nos services →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-icon">⭐</span>
+        <div><div class="trust-val" id="pub-rating">5.0/5</div><div class="trust-lbl">Note Google</div></div>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-icon">💬</span>
+        <div><div class="trust-val"><span id="pub-rcount">16</span>+ avis</div><div class="trust-lbl">Patients satisfaits</div></div>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-icon">🕐</span>
+        <div><div class="trust-val">Dès 8h00</div><div class="trust-lbl">Ouverture</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right" id="hero-right-wrap">
+    <div class="hero-visual-content" id="hero-placeholder">
+      <div class="hero-big-icon">🦷</div>
+      <div class="hero-visual-tag">Cabinet Dentaire</div>
+      <div class="hero-visual-sub">Excellence & Précision</div>
+    </div>
+    <div class="hero-img-wrap" id="hero-img-wrap" style="display:none">
+      <img id="hero-img" src="" alt="Cabinet"/>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-top">
+        <div class="hero-card-avatar">👨‍⚕️</div>
+        <div>
+          <div class="hero-card-name">Dr. Allami Noureddine</div>
+          <div class="hero-card-role">Chirurgien Dentiste</div>
+        </div>
+      </div>
+      <div class="hero-card-stars">★★★★★</div>
+      <div class="hero-card-note">« Un artiste du sourire » — Patient</div>
+    </div>
+    <div class="hero-floating-badge">
+      <div class="floating-num">16+</div>
+      <div class="floating-lbl">Avis 5 étoiles</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════ -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="services-head">
+      <div class="section-label">🦷 Nos Services</div>
+      <h2 class="section-h2">Des soins complets pour toute la famille</h2>
+      <p class="section-sub">Du détartrage à l'implantologie, nous couvrons tous vos besoins dentaires avec les dernières techniques.</p>
+    </div>
+    <div class="services-grid" id="pub-svc-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap" id="about-img-wrap">
+        <div class="about-img-placeholder" id="about-placeholder">
+          <div style="font-size:4rem">👨‍⚕️</div>
+          <div>Photo du Médecin</div>
+        </div>
+        <img id="about-img" src="" alt="Dr. Allami" style="display:none"/>
+        <div class="about-badge">
+          <div class="ab-num">5.0</div>
+          <div class="ab-lbl">Note parfaite</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">👨‍⚕️ À Propos</div>
+        <h2 class="section-h2" id="pub-abt-title">Un artiste du sourire à votre service</h2>
+        <p style="font-size:.95rem;color:var(--text-m);line-height:1.8;margin-bottom:.8rem" id="pub-abt-p1">Le Dr. Allami Noureddine est un dentiste hautement qualifié basé à Bab Ezzouar.</p>
+        <p style="font-size:.88rem;color:var(--text-l);line-height:1.7;font-style:italic;border-left:3px solid var(--teal);padding-left:.9rem;margin-bottom:1.5rem" id="pub-abt-quote">« Un très bon dentiste… un artiste même. Je le recommande fortement. » — Mohamed Chahi</p>
+        <div class="about-features" id="pub-about-cards"></div>
+        <div class="about-contact-row" id="pub-about-contact-row">
+          <a class="aco-item" id="aco-phone-link" href="tel:0780073219" style="text-decoration:none"><div class="aco-icon">📞</div><div><div class="aco-lbl">Téléphone</div><div class="aco-val" id="pub-phone">0780 07 32 19</div></div></a>
+          <a class="aco-item" id="aco-address-link" href="https://maps.google.com/?q=P5FJ+87Q,Bab+Ezzouar,Alger" target="_blank" rel="noopener" style="text-decoration:none"><div class="aco-icon">📍</div><div><div class="aco-lbl">Adresse</div><div class="aco-val" id="pub-address">Bab Ezzouar, Alger</div></div></a>
+          <div class="aco-item"><div class="aco-icon">🕐</div><div><div class="aco-lbl">Horaires</div><div class="aco-val" id="pub-hours">Dès 8h00</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     REVIEWS
+═══════════════════════════════════════════════ -->
+<section class="section" id="reviews">
+  <div class="section-inner">
+    <div class="reviews-head">
+      <div>
+        <div class="section-label">⭐ Témoignages</div>
+        <h2 class="section-h2">Ce que disent nos patients</h2>
+      </div>
+      <div class="rating-block">
+        <div class="rating-big" id="pub-rating-big">5.0</div>
+        <div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-sub">Basé sur <span id="pub-rcount2">16</span> avis Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid" id="pub-rev-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BOOKING
+═══════════════════════════════════════════════ -->
+<section class="section" id="booking" style="background:var(--off)">
+  <div class="section-inner">
+    <div class="booking-grid">
+      <div class="booking-info">
+        <div class="section-label">📅 Rendez-vous</div>
+        <h2 class="section-h2" id="pub-bk-title">Prenez rendez-vous en ligne</h2>
+        <p id="pub-bk-desc">Remplissez le formulaire en 3 étapes simples. Nous confirmons votre rendez-vous dans les plus brefs délais.</p>
+        <div class="bi-steps">
+          <div class="bi-step"><div class="bi-step-num">1</div><div><div class="bi-step-title">Vos informations</div><div class="bi-step-desc">Nom, téléphone et email pour vous contacter</div></div></div>
+          <div class="bi-step"><div class="bi-step-num">2</div><div><div class="bi-step-title">Choisissez un soin</div><div class="bi-step-desc">Sélectionnez le service qui correspond à votre besoin</div></div></div>
+          <div class="bi-step"><div class="bi-step-num">3</div><div><div class="bi-step-title">Date & heure</div><div class="bi-step-desc">Choisissez un créneau disponible selon vos préférences</div></div></div>
+        </div>
+        <div class="bi-contact">
+          <div class="bi-contact-title">📞 Nous contacter directement</div>
+          <a class="bi-contact-item" id="bci-phone-link" href="tel:0780073219" style="text-decoration:none"><div class="bi-ci-icon">📞</div><div><div class="bi-ci-lbl">Téléphone</div><div class="bi-ci-val" id="pub-phone2">0780 07 32 19</div></div></a>
+          <a class="bi-contact-item" id="bci-address-link" href="https://maps.google.com/?q=P5FJ+87Q,Bab+Ezzouar,Alger" target="_blank" rel="noopener" style="text-decoration:none"><div class="bi-ci-icon">📍</div><div><div class="bi-ci-lbl">Adresse</div><div class="bi-ci-val" id="pub-address2">P5FJ+87Q, Bab Ezzouar, Alger</div></div></a>
+          <div class="bi-contact-item" id="bci-email-item" style="display:none"><a id="bci-email-link" href="#" style="text-decoration:none;display:flex;align-items:center;gap:.7rem;width:100%"><div class="bi-ci-icon">✉️</div><div><div class="bi-ci-lbl">Email</div><div class="bi-ci-val" id="pub-email2"></div></div></a></div>
+          <a class="bi-contact-item" id="bci-website-item" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:none"><div class="bi-ci-icon">🌐</div><div><div class="bi-ci-lbl">Site web</div><div class="bi-ci-val" id="pub-website2"></div></div></a>
+          <div class="bi-contact-item"><div class="bi-ci-icon">🕐</div><div><div class="bi-ci-lbl">Horaires</div><div class="bi-ci-val" id="pub-hours2">Lundi – Samedi, dès 8h00</div></div></div>
+        </div>
+      </div>
+
+      <!-- BOOKING FORM -->
+      <div class="booking-form-card">
+        <div class="bfc-header">
+          <div class="bfc-icon">📋</div>
+          <div>
+            <div class="bfc-title">Demande de Rendez-vous</div>
+            <div class="bfc-sub">Remplissez les 3 étapes ci-dessous</div>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="form-progress" id="form-progress">
+          <div class="fp-step active" id="fp1"><div class="fp-dot">1</div><div class="fp-lbl">Identité</div></div>
+          <div class="fp-step" id="fp2"><div class="fp-dot">2</div><div class="fp-lbl">Service</div></div>
+          <div class="fp-step" id="fp3"><div class="fp-dot">3</div><div class="fp-lbl">Date & Heure</div></div>
+        </div>
+
+        <form id="book-form" onsubmit="return false">
+          <!-- Step 1 -->
+          <div class="form-step active" id="step1">
+            <div class="fg-row">
+              <div class="fg"><label>Prénom <span class="req">*</span></label><input class="fi" id="f-prenom" required placeholder="Votre prénom"/></div>
+              <div class="fg"><label>Nom <span class="req">*</span></label><input class="fi" id="f-nom" required placeholder="Votre nom"/></div>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label>Téléphone <span class="req">*</span></label><input class="fi" id="f-tel" type="tel" required placeholder="07XX XX XX XX"/></div>
+              <div class="fg"><label>Email</label><input class="fi" id="f-email" type="email" placeholder="votre@email.com"/></div>
+            </div>
+            <div class="fg"><label>Âge</label><input class="fi" id="f-age" type="number" min="1" max="120" placeholder="Votre âge"/></div>
+            <div class="fg"><label>Message / Symptômes</label><textarea class="fi" id="f-msg" placeholder="Décrivez brièvement votre problème ou question..."></textarea></div>
+            <div class="form-nav"><div></div><button class="btn-next" onclick="nextStep(1)">Suivant → Choisir un service</button></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="form-step" id="step2">
+            <div class="fg"><label>Sélectionnez votre soin <span class="req">*</span></label>
+              <div class="service-picker" id="svc-picker"></div>
+            </div>
+            <div class="form-nav">
+              <button class="btn-prev" onclick="prevStep(2)">← Retour</button>
+              <button class="btn-next" onclick="nextStep(2)">Suivant → Choisir la date</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="form-step" id="step3">
+            <div class="fg"><label>Date souhaitée <span class="req">*</span></label><input class="fi" id="f-date" type="date" required/></div>
+            <div class="fg"><label>Créneau horaire <span class="req">*</span></label>
+              <div class="time-slots" id="time-slots">
+                <div class="ts" onclick="selectTime(this)">08:00</div>
+                <div class="ts" onclick="selectTime(this)">08:30</div>
+                <div class="ts" onclick="selectTime(this)">09:00</div>
+                <div class="ts" onclick="selectTime(this)">09:30</div>
+                <div class="ts" onclick="selectTime(this)">10:00</div>
+                <div class="ts" onclick="selectTime(this)">10:30</div>
+                <div class="ts" onclick="selectTime(this)">11:00</div>
+                <div class="ts" onclick="selectTime(this)">11:30</div>
+                <div class="ts" onclick="selectTime(this)">14:00</div>
+                <div class="ts" onclick="selectTime(this)">14:30</div>
+                <div class="ts" onclick="selectTime(this)">15:00</div>
+                <div class="ts" onclick="selectTime(this)">15:30</div>
+                <div class="ts" onclick="selectTime(this)">16:00</div>
+                <div class="ts" onclick="selectTime(this)">16:30</div>
+                <div class="ts" onclick="selectTime(this)">17:00</div>
+                <div class="ts" onclick="selectTime(this)">17:30</div>
+              </div>
+            </div>
+            <div class="fg"><label>Préférence de communication</label>
+              <select class="fi" id="f-pref">
+                <option value="phone">Appel téléphonique</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="email">Email</option>
+              </select>
+            </div>
+            <div class="form-nav">
+              <button class="btn-prev" onclick="prevStep(3)">← Retour</button>
+              <button class="btn-next" onclick="submitBooking()" style="background:linear-gradient(135deg,#22C55E,#16A34A)">✓ Confirmer la demande</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Success -->
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✓</div>
+          <div class="success-title">Demande envoyée !</div>
+          <div class="success-sub">Merci <strong id="success-name"></strong> ! Votre demande de rendez-vous a bien été enregistrée. Nous vous contacterons très prochainement pour confirmer votre créneau.</div>
+          <div class="success-ref" id="success-ref">RDV-XXXXXX</div>
+          <br/><br/>
+          <a href="#" class="btn btn-outline" onclick="resetForm()" style="display:inline-flex">Prendre un autre RDV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-icon">🦷</div>
+      <div>
+        <div class="footer-brand-name">Dr. Allami Noureddine</div>
+        <div class="footer-brand-sub">Chirurgien Dentiste · Bab Ezzouar</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">À Propos</a>
+      <a href="#reviews">Avis</a>
+      <a href="#booking">Rendez-vous</a>
+    </div>
+    <div class="footer-copy" id="pub-copyright">© 2025 Dr. Allami Noureddine · Bab Ezzouar</div>
+  </div>
+</footer>
+
+<!-- Admin FAB -->
+<button id="admin-fab" onclick="openAdmin()" title="Administration">⚙</button>
+<div id="admin-fab-label">Administration</div>
+
+<!-- ═══════════════════════════════════════════════
+     ADMIN OVERLAY
+═══════════════════════════════════════════════ -->
+<div id="adm-overlay">
+
+  <!-- LOGIN -->
+  <div id="adm-login">
+    <button class="lc-close" onclick="closeAdmin()">✕</button>
+    <div class="login-card">
+      <div class="lc-logo">
+        <div class="lc-logo-icon">🦷</div>
+        <div class="lc-title">Espace Admin</div>
+      </div>
+      <div class="lc-sub">Dr. Allami Noureddine · Dentiste</div>
+      <div class="lc-field"><label>Nom d'utilisateur</label><input class="lc-input" id="li-user" placeholder="admin" autocomplete="username"/></div>
+      <div class="lc-field"><label>Mot de passe</label><input class="lc-input" id="li-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <button class="lc-btn" onclick="doLogin()">🔐 Se connecter</button>
+      <div class="lc-error" id="li-err">⚠ Identifiants incorrects. Réessayez.</div>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="adm-panel">
+    <!-- SIDEBAR -->
+    <div class="adm-sb">
+      <div class="adm-sb-head">
+        <div class="adm-sb-icon">🦷</div>
+        <div>
+          <div class="adm-sb-title">Dr. Allami</div>
+          <div class="adm-sb-sub">Administration</div>
+        </div>
+      </div>
+      <nav class="adm-nav">
+        <div class="adm-nav-section">Tableau de bord</div>
+        <div class="adm-ni active" onclick="showTab('dashboard',this)"><span class="adm-ni-icon">📊</span> Tableau de Bord</div>
+        <div class="adm-nav-section">Rendez-vous</div>
+        <div class="adm-ni" onclick="showTab('appointments',this)" id="ni-apt"><span class="adm-ni-icon">📅</span> Rendez-vous <span class="adm-ni-badge" id="new-apt-count">0</span></div>
+        <div class="adm-nav-section">Contenu</div>
+        <div class="adm-ni" onclick="showTab('hero',this)"><span class="adm-ni-icon">🏠</span> Page d'Accueil</div>
+        <div class="adm-ni" onclick="showTab('about',this)"><span class="adm-ni-icon">👨‍⚕️</span> À Propos</div>
+        <div class="adm-ni" onclick="showTab('services',this)"><span class="adm-ni-icon">🦷</span> Services</div>
+        <div class="adm-ni" onclick="showTab('reviews',this)"><span class="adm-ni-icon">⭐</span> Avis Patients</div>
+        <div class="adm-ni" onclick="showTab('contact',this)"><span class="adm-ni-icon">📞</span> Contact</div>
+        <div class="adm-nav-section">Apparence</div>
+        <div class="adm-ni" onclick="showTab('images',this)"><span class="adm-ni-icon">🖼</span> Images</div>
+        <div class="adm-ni" onclick="showTab('settings',this)"><span class="adm-ni-icon">⚙</span> Paramètres</div>
+      </nav>
+      <div class="adm-sb-foot">
+        <div class="adm-view-btn" onclick="closeAdmin()">🌐 Voir le site</div>
+        <div class="adm-logout-btn" onclick="doLogout()">⬅ Déconnexion</div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="adm-main">
+      <div class="adm-topbar">
+        <div class="adm-topbar-left">
+          <div class="adm-page-title" id="adm-title">Tableau de Bord</div>
+          <div class="adm-page-sub" id="adm-sub">Vue d'ensemble de votre cabinet</div>
+        </div>
+        <div class="adm-topbar-right">
+          <div class="adm-saved" id="adm-saved">✅ Sauvegardé !</div>
+          <button class="adm-save" onclick="saveAll()">💾 Enregistrer les modifications</button>
+        </div>
+      </div>
+      <div class="adm-content">
+
+        <!-- ── DASHBOARD ── -->
+        <div class="adm-tab show" id="tab-dashboard">
+          <div class="stats-row" id="dash-stats">
+            <div class="sc teal"><div class="sc-icon">📅</div><div class="sc-num" id="ds-total">0</div><div class="sc-lbl">Total Rendez-vous</div></div>
+            <div class="sc rose"><div class="sc-icon">🔔</div><div class="sc-num" id="ds-new">0</div><div class="sc-lbl">Nouveaux (en attente)</div></div>
+            <div class="sc green"><div class="sc-icon">✅</div><div class="sc-num" id="ds-done">0</div><div class="sc-lbl">Confirmés</div></div>
+            <div class="sc blue"><div class="sc-icon">⭐</div><div class="sc-num">5.0</div><div class="sc-lbl">Note Google</div></div>
+          </div>
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">📅</div> Derniers Rendez-vous</div>
+            <div id="dash-recent-table"></div>
+          </div>
+          <div class="ac" style="margin-top:1.5rem">
+            <div class="ac-title"><div class="ac-title-icon">ℹ️</div> Informations de connexion admin</div>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap">
+              <div style="flex:1;min-width:140px;background:var(--off);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem">
+                <div style="font-size:.7rem;color:var(--text-l);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem">Utilisateur</div>
+                <div style="font-weight:700;color:var(--teal)">admin</div>
+              </div>
+              <div style="flex:1;min-width:140px;background:var(--off);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem">
+                <div style="font-size:.7rem;color:var(--text-l);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem">Mot de passe</div>
+                <div style="font-weight:700;color:var(--teal)" id="dash-pass-show">DrAllami@2025</div>
+              </div>
+              <div style="flex:1;min-width:140px;background:var(--off);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem">
+                <div style="font-size:.7rem;color:var(--text-l);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem">Bouton Admin</div>
+                <div style="font-weight:700;color:var(--teal)">⚙ (bas droite)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── APPOINTMENTS ── -->
+        <div class="adm-tab" id="tab-appointments">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">📅</div> Gestion des Rendez-vous</div>
+            <div class="apt-toolbar">
+              <input class="apt-search" id="apt-search" placeholder="🔍 Rechercher par nom, téléphone..." oninput="renderAptTable()"/>
+              <select class="apt-filter" id="apt-status-filter" onchange="renderAptTable()">
+                <option value="">Tous les statuts</option>
+                <option value="new">Nouveau</option>
+                <option value="confirmed">Confirmé</option>
+                <option value="done">Terminé</option>
+                <option value="cancelled">Annulé</option>
+              </select>
+              <div class="apt-date-filter">
+                <label>Du</label>
+                <input type="date" id="apt-from" onchange="renderAptTable()"/>
+                <label>Au</label>
+                <input type="date" id="apt-to" onchange="renderAptTable()"/>
+              </div>
+              <button class="adm-save" onclick="exportCSV()" style="white-space:nowrap">📥 Exporter CSV</button>
+              <button class="adm-save" onclick="fetchNetlify()" style="white-space:nowrap;background:linear-gradient(135deg,#1E3A5F,#2D5A8E)">🔄 Sync Getform</button>
+            </div>
+            <div id="netlify-msg" style="margin-bottom:.8rem;font-size:.82rem;display:none"></div>
+            <div class="apt-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Réf</th>
+                    <th>Patient</th>
+                    <th>Contact</th>
+                    <th>Service</th>
+                    <th>Date & Heure</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="apt-tbody"></tbody>
+              </table>
+              <div class="apt-empty" id="apt-empty" style="display:none">
+                <div class="apt-empty-icon">📭</div>
+                <div>Aucun rendez-vous trouvé.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── HERO ── -->
+        <div class="adm-tab" id="tab-hero">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">🏠</div> Section Accueil</div>
+            <div class="afield"><label>Badge (localisation)</label><input class="ai" id="a-badge" value="Cabinet Dentaire — Bab Ezzouar"/></div>
+            <div class="afield"><label>Titre principal</label><input class="ai" id="a-h1" value="Votre sourire, notre passion"/></div>
+            <div class="afield"><label>Description</label><textarea class="at" id="a-desc">Bienvenue dans le cabinet du Dr. Allami Noureddine, dentiste reconnu à Bab Ezzouar. Des soins dentaires de haute qualité dans un environnement calme et professionnel.</textarea></div>
+            <div class="ag2">
+              <div class="afield"><label>Bouton principal</label><input class="ai" id="a-cta1" value="📅 Prendre Rendez-vous"/></div>
+              <div class="afield"><label>Bouton secondaire</label><input class="ai" id="a-cta2" value="Nos services →"/></div>
+            </div>
+          </div>
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">📊</div> Statistiques Vitrine</div>
+            <div class="ag2">
+              <div class="afield"><label>Note (ex: 5.0/5)</label><input class="ai" id="a-rating" value="5.0/5"/></div>
+              <div class="afield"><label>Nombre d'avis</label><input class="ai" id="a-rcount" value="16"/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ABOUT ── -->
+        <div class="adm-tab" id="tab-about">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">👨‍⚕️</div> Section À Propos</div>
+            <div class="afield"><label>Titre</label><input class="ai" id="a-abt-title" value="Un artiste du sourire à votre service"/></div>
+            <div class="afield"><label>Paragraphe</label><textarea class="at" id="a-abt-p1">Le Dr. Allami Noureddine est un dentiste hautement qualifié basé à Bab Ezzouar.</textarea></div>
+            <div class="afield"><label>Citation patient</label><input class="ai" id="a-abt-quote" value="« Un très bon dentiste… un artiste même. Je le recommande fortement. » — Mohamed Chahi"/></div>
+          </div>
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">🃏</div> Cartes Atouts (À Propos)</div>
+            <div id="adm-atout-list"></div>
+            <button class="adm-add" onclick="addAtout()">+ Ajouter une carte atout</button>
+          </div>
+        </div>
+
+        <!-- ── SERVICES ── -->
+        <div class="adm-tab" id="tab-services">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">🦷</div> Gestion des Services</div>
+            <div id="adm-svc-list"></div>
+            <button class="adm-add" onclick="addSvc()">+ Ajouter un service</button>
+          </div>
+        </div>
+
+        <!-- ── REVIEWS ── -->
+        <div class="adm-tab" id="tab-reviews">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">⭐</div> Avis Patients</div>
+            <div class="ag2" style="margin-bottom:1rem">
+              <div class="afield"><label>Note globale</label><input class="ai" id="a-rating-big" value="5.0"/></div>
+              <div class="afield"><label>Nombre d'avis</label><input class="ai" id="a-rcount2" value="16"/></div>
+            </div>
+            <div id="adm-rev-list"></div>
+            <button class="adm-add" onclick="addRev()">+ Ajouter un avis</button>
+          </div>
+        </div>
+
+        <!-- ── CONTACT ── -->
+        <div class="adm-tab" id="tab-contact">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">📞</div> Informations de Contact</div>
+            <div class="ag2">
+              <div class="afield"><label>Téléphone</label><input class="ai" id="a-phone" value="0780 07 32 19"/></div>
+              <div class="afield"><label>Email (optionnel)</label><input class="ai" type="email" id="a-email" placeholder="cabinet@exemple.com"/></div>
+            </div>
+            <div class="afield"><label>Site web (optionnel)</label><input class="ai" type="url" id="a-website" placeholder="https://www.votrecabinet.com"/></div>
+            <div class="afield"><label>Adresse complète</label><input class="ai" id="a-address" value="P5FJ+87Q, Unnamed Road, Bab Ezzouar, Alger"/></div>
+            <div class="ag2">
+              <div class="afield"><label>Horaires (court)</label><input class="ai" id="a-hours" value="Dès 8h00"/></div>
+              <div class="afield"><label>Horaires (complet)</label><input class="ai" id="a-hours2" value="Lundi – Samedi, dès 8h00"/></div>
+            </div>
+          </div>
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">📅</div> Section Rendez-vous</div>
+            <div class="afield"><label>Titre</label><input class="ai" id="a-bk-title" value="Prenez rendez-vous en ligne"/></div>
+            <div class="afield"><label>Description</label><textarea class="at" id="a-bk-desc">Remplissez le formulaire en 3 étapes simples. Nous confirmons votre rendez-vous dans les plus brefs délais.</textarea></div>
+          </div>
+        </div>
+
+        <!-- ── IMAGES ── -->
+        <div class="adm-tab" id="tab-images">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">🖼</div> Photo Hero (Section Accueil)</div>
+            <div class="img-drop">
+              <input type="file" accept="image/*" onchange="uploadHeroImg(this)"/>
+              <div class="img-drop-icon">🖼</div>
+              <div class="img-drop-txt">Cliquez pour uploader une photo du cabinet</div>
+              <div class="img-drop-hint">JPG, PNG, WEBP — Recommandé : 1200×800px</div>
+              <div class="img-preview-wrap" id="prev-hero-wrap"><img id="prev-hero" alt=""/></div>
+            </div>
+          </div>
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">👨‍⚕️</div> Photo du Médecin (Section À Propos)</div>
+            <div class="img-drop">
+              <input type="file" accept="image/*" onchange="uploadAboutImg(this)"/>
+              <div class="img-drop-icon">👨‍⚕️</div>
+              <div class="img-drop-txt">Photo professionnelle du Dr. Allami</div>
+              <div class="img-drop-hint">Format portrait recommandé — 600×800px</div>
+              <div class="img-preview-wrap" id="prev-about-wrap"><img id="prev-about" alt=""/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SETTINGS ── -->
+        <div class="adm-tab" id="tab-settings">
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">⚙</div> Paramètres Généraux</div>
+            <div class="afield"><label>Titre du site (onglet navigateur)</label><input class="ai" id="a-site-name" value="Dr. Allami Noureddine — Dentiste | Bab Ezzouar"/></div>
+            <div class="afield"><label>Copyright (pied de page)</label><input class="ai" id="a-copyright" value="© 2025 Dr. Allami Noureddine · Bab Ezzouar"/></div>
+          </div>
+          <div class="ac">
+            <div class="ac-title"><div class="ac-title-icon">🔥</div> Firebase — Base de données (fonctionne sur tous les appareils)</div>
+            <div style="background:var(--teal-pale);border:1px solid rgba(10,138,122,.2);border-radius:var(--radius-sm);padding:1.2rem;margin-bottom:1.2rem;font-size:.83rem;color:var(--teal-d);line-height:2">
+              <strong>⚡ Synchronisation temps réel sur TOUS les appareils :</strong><br/>
+              ✅ Quand vous cliquez <strong>"Enregistrer"</strong>, le site se met à jour partout immédiatement<br/>
+              ✅ Les rendez-vous, les photos, les services — tout est synchronisé via Firebase<br/>
+              ✅ Vos patients voient les changements dès qu'ils rechargent la page<br/><br/>
+              <strong>⚡ Créer votre base de données gratuite en 3 minutes :</strong><br/>
+              1. Allez sur <strong>console.firebase.google.com</strong> → connectez-vous avec Google<br/>
+              2. Cliquez <strong>"Créer un projet"</strong> → nommez-le (ex: drallami) → continuer<br/>
+              3. Dans le menu gauche → <strong>"Realtime Database"</strong> → <strong>"Créer une base de données"</strong><br/>
+              4. Choisissez <strong>"Démarrer en mode test"</strong> → activer<br/>
+              5. Copiez l'URL qui apparaît (ex: <strong>https://drallami-default-rtdb.firebaseio.com</strong>)<br/>
+              6. Collez-la ci-dessous → Sauvegarder
+            </div>
+            <div class="afield">
+              <label>URL Firebase Realtime Database</label>
+              <input class="ai" id="a-firebase-url" placeholder="https://votre-projet-default-rtdb.firebaseio.com"/>
+            </div>
+            <button class="adm-save" onclick="saveNetlifyConfig()">💾 Sauvegarder l'URL Firebase</button>
+            <span id="netlify-cfg-msg" style="margin-left:.8rem;font-size:.82rem"></span>
+          </div>
+            <div class="ag2">
+              <div class="afield"><label>Nouveau mot de passe</label><input class="ai" type="password" id="a-newpass" placeholder="••••••••"/></div>
+              <div class="afield"><label>Confirmer</label><input class="ai" type="password" id="a-confpass" placeholder="••••••••"/></div>
+            </div>
+            <button class="adm-save" onclick="changePass()">Mettre à jour le mot de passe</button>
+            <span id="pass-msg" style="margin-left:.8rem;font-size:.82rem"></span>
+          </div>
+        </div>
+
+      </div><!-- adm-content -->
+    </div><!-- adm-main -->
+  </div><!-- adm-panel -->
+
+</div><!-- adm-overlay -->
+
+<!-- APPOINTMENT DETAIL MODAL -->
+<div class="apt-detail-modal" id="apt-modal">
+  <div class="adm-modal-card">
+    <div class="amc-header">
+      <div class="amc-title">📋 Détail du Rendez-vous</div>
+      <button class="amc-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="amc-body" id="amc-body"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   DATA MODEL
+═══════════════════════════════════════════════ */
+let D = {
+  badge:'Cabinet Dentaire — Bab Ezzouar',
+  h1:'Votre sourire, notre passion',
+  desc:"Bienvenue dans le cabinet du Dr. Allami Noureddine, dentiste reconnu à Bab Ezzouar. Des soins dentaires de haute qualité dans un environnement calme et professionnel.",
+  cta1:'📅 Prendre Rendez-vous', cta2:'Nos services →',
+  rating:'5.0/5', rcount:'16',
+  ratingBig:'5.0', rcount2:'16',
+  abtTitle:"Un artiste du sourire à votre service",
+  abtP1:"Le Dr. Allami Noureddine est un dentiste hautement qualifié basé à Bab Ezzouar.",
+  abtQuote:"« Un très bon dentiste… un artiste même. Je le recommande fortement. » — Mohamed Chahi",
+  c1t:'Excellence Clinique', c1p:"Des techniques modernes et un matériel de pointe pour des soins précis.",
+  c2t:'Satisfaction Garantie', c2p:"Note parfaite 5.0/5 reflétant notre engagement envers la qualité des soins.",
+  c3t:'Accueil Chaleureux', c3p:"Un environnement serein et bienveillant pour chaque visite.",
+  atouts: null, // will be set from c1t/c1p if null
+  phone:'0780 07 32 19', email:'', website:'', address:'P5FJ+87Q, Unnamed Road, Bab Ezzouar, Alger',
+  hours:'Dès 8h00', hours2:'Lundi – Samedi, dès 8h00',
+  bkTitle:'Prenez rendez-vous en ligne',
+  bkDesc:"Remplissez le formulaire en 3 étapes simples. Nous confirmons votre rendez-vous dans les plus brefs délais.",
+  siteName:"Dr. Allami Noureddine — Dentiste | Bab Ezzouar",
+  copyright:"© 2025 Dr. Allami Noureddine · Bab Ezzouar",
+  heroImg: null, aboutImg: null,
+  services:[
+    {title:'Soins Généraux', desc:"Consultations, détartrages et obturations pour maintenir votre santé bucco-dentaire.", icon:'🦷'},
+    {title:'Dentisterie Esthétique', desc:"Blanchiment, facettes et corrections pour le sourire de vos rêves.", icon:'✨'},
+    {title:'Orthodontie', desc:"Alignement et correction pour un sourire harmonieux.", icon:'😁'},
+    {title:'Chirurgie Dentaire', desc:"Extractions et interventions avec la plus grande douceur.", icon:'🏥'},
+    {title:'Implants Dentaires', desc:"Solutions durables pour remplacer les dents manquantes.", icon:'🔩'},
+    {title:'Pédodontie', desc:"Soins adaptés aux enfants dans un cadre rassurant.", icon:'👶'}
+  ],
+  reviews:[
+    {text:"« Un très bon dentiste… un artiste même. Je le recommande fortement. Merci docteur ! »", author:"Mohamed Chahi", date:"il y a 2 mois", rating:5},
+    {text:"« Excellent professionnel, très à l'écoute et compétent. Cabinet propre et accueillant. »", author:"Patient Satisfait", date:"il y a 3 mois", rating:5},
+    {text:"« Je recommande vivement le Dr. Allami pour son sérieux et la qualité de ses soins. »", author:"Patient Fidèle", date:"il y a 4 mois", rating:5}
+  ],
+  appointments: []
+};
+
+let FIREBASE_URL = 'https://dr-allami-default-rtdb.firebaseio.com';
+let adminPass = 'DrAllami@2025';
+let currentStep = 1;
+let selectedService = '';
+let selectedTime = '';
+let currentAptId = null;
+
+/* ═══════════════════════════════════════════════
+   STORAGE — Firebase as real-time backend for ALL devices
+═══════════════════════════════════════════════ */
+
+function getFirebaseURL() {
+  try {
+    const saved = localStorage.getItem('firebase_url');
+    if (saved) FIREBASE_URL = saved;
+  } catch(e){}
+  return FIREBASE_URL;
+}
+
+async function loadStorage() {
+  // Always try Firebase first (works across all devices/browsers)
+  try {
+    const url = getFirebaseURL();
+    const res = await fetch(`${url}/sitedata.json`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data) {
+        D = Object.assign(D, data);
+        if (data.adminPass) adminPass = data.adminPass;
+        renderSite();
+        return;
+      }
+    }
+  } catch(e) {}
+  // Fallback: localStorage for offline support
+  try {
+    const raw = localStorage.getItem('drallami_v3');
+    if (raw) D = Object.assign(D, JSON.parse(raw));
+    const p = localStorage.getItem('drallami_pass');
+    if (p) adminPass = p;
+  } catch(e) {}
+}
+
+async function persist() {
+  // Save to Firebase (real-time, ALL devices see it immediately)
+  try {
+    const url = getFirebaseURL();
+    const payload = Object.assign({}, D, { adminPass: adminPass });
+    await fetch(`${url}/sitedata.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {}
+  // Also save to localStorage as backup
+  try {
+    const lite = Object.assign({}, D, {heroImg: null, aboutImg: null});
+    localStorage.setItem('drallami_v3', JSON.stringify(lite));
+    if (D.heroImg) localStorage.setItem('drallami_heroImg', D.heroImg);
+    if (D.aboutImg) localStorage.setItem('drallami_aboutImg', D.aboutImg);
+  } catch(e) {}
+}
+
+function loadImages() {
+  try {
+    const hi = localStorage.getItem('drallami_heroImg');
+    if (hi && !D.heroImg) D.heroImg = hi;
+    const ai = localStorage.getItem('drallami_aboutImg');
+    if (ai && !D.aboutImg) D.aboutImg = ai;
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER SITE
+═══════════════════════════════════════════════ */
+function renderSite() {
+  set('pub-badge', D.badge);
+  set('pub-h1', D.h1);
+  set('pub-desc', D.desc);
+  set('pub-cta1', D.cta1);
+  set('pub-cta2', D.cta2);
+  set('pub-rating', D.rating);
+  set('pub-rcount', D.rcount);
+  set('pub-rcount2', D.rcount);
+  set('pub-rating-big', D.ratingBig || '5.0');
+  set('pub-abt-title', D.abtTitle);
+  set('pub-abt-p1', D.abtP1);
+  set('pub-abt-quote', D.abtQuote);
+  set('pub-phone', D.phone);
+  set('pub-address', D.address.split(',')[0] || D.address);
+  set('pub-hours', D.hours);
+  set('pub-phone2', D.phone);
+  set('pub-address2', D.address);
+  set('pub-hours2', D.hours2);
+
+  // Update clickable contact links dynamically
+  const phoneRaw = D.phone.replace(/\s/g,'');
+  const phoneLink = document.getElementById('aco-phone-link');
+  const bciPhoneLink = document.getElementById('bci-phone-link');
+  if (phoneLink) phoneLink.href = 'tel:' + phoneRaw;
+  if (bciPhoneLink) bciPhoneLink.href = 'tel:' + phoneRaw;
+
+  const addressEnc = encodeURIComponent(D.address);
+  const addressLink = document.getElementById('aco-address-link');
+  const bciAddressLink = document.getElementById('bci-address-link');
+  if (addressLink) addressLink.href = 'https://maps.google.com/?q=' + addressEnc;
+  if (bciAddressLink) bciAddressLink.href = 'https://maps.google.com/?q=' + addressEnc;
+
+  // Email in booking contact
+  const emailItem = document.getElementById('bci-email-item');
+  const emailLink = document.getElementById('bci-email-link');
+  const emailVal = document.getElementById('pub-email2');
+  if (emailItem && D.email) {
+    emailItem.style.display = 'block';
+    if (emailLink) emailLink.href = 'mailto:' + D.email;
+    if (emailVal) emailVal.textContent = D.email;
+  } else if (emailItem) { emailItem.style.display = 'none'; }
+
+  // Website in booking contact
+  const websiteItem = document.getElementById('bci-website-item');
+  const websiteVal = document.getElementById('pub-website2');
+  if (websiteItem && D.website) {
+    websiteItem.style.display = 'flex';
+    websiteItem.href = D.website.startsWith('http') ? D.website : 'https://' + D.website;
+    if (websiteVal) websiteVal.textContent = D.website;
+  } else if (websiteItem) { websiteItem.style.display = 'none'; }
+  set('pub-bk-title', D.bkTitle);
+  set('pub-bk-desc', D.bkDesc);
+  set('pub-copyright', D.copyright);
+  document.getElementById('site-title').textContent = D.siteName;
+
+  // About cards — dynamic atouts array
+  const atouts = D.atouts || [
+    {icon:'🏆', t: D.c1t || 'Excellence Clinique', p: D.c1p || ''},
+    {icon:'⭐', t: D.c2t || 'Satisfaction Garantie', p: D.c2p || ''},
+    {icon:'❤️', t: D.c3t || 'Accueil Chaleureux', p: D.c3p || ''}
+  ];
+  if (!D.atouts) D.atouts = atouts; // migrate old format
+  document.getElementById('pub-about-cards').innerHTML = atouts.map(c=>`<div class="about-feat"><div class="af-icon">${c.icon||'🏆'}</div><div><div class="af-title">${esc(c.t)}</div><div class="af-desc">${esc(c.p)}</div></div></div>`).join('');
+
+  // Services grid
+  document.getElementById('pub-svc-grid').innerHTML = D.services.map((s,i)=>`
+    <div class="svc-card">
+      <div class="svc-icon">${s.icon||'🦷'}</div>
+      <div class="svc-title">${esc(s.title)}</div>
+      <div class="svc-desc">${esc(s.desc)}</div>
+      <div class="svc-num">0${i+1}</div>
+    </div>`).join('');
+
+  // Service picker in form
+  document.getElementById('svc-picker').innerHTML = D.services.map(s=>`
+    <div class="svc-opt" onclick="selectSvc(this,'${esc(s.title)}')">
+      <span class="svc-opt-icon">${s.icon||'🦷'}</span>
+      <span>${esc(s.title)}</span>
+      <span class="svc-opt-check">✓</span>
+    </div>`).join('');
+
+  // Reviews grid
+  document.getElementById('pub-rev-grid').innerHTML = D.reviews.map(r=>`
+    <div class="rev-card">
+      <div class="rev-top">
+        <div class="rev-avatar">${r.author[0]||'P'}</div>
+        <div>
+          <div class="rev-name">${esc(r.author)}</div>
+          <div class="rev-date">${esc(r.date||'')}</div>
+          <div class="rev-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+        </div>
+      </div>
+      <div class="rev-text">${esc(r.text)}</div>
+    </div>`).join('');
+
+  // Hero image
+  if (D.heroImg) {
+    document.getElementById('hero-img').src = D.heroImg;
+    document.getElementById('hero-img-wrap').style.display = 'block';
+    document.getElementById('hero-placeholder').style.display = 'none';
+  }
+  // About image
+  if (D.aboutImg) {
+    document.getElementById('about-img').src = D.aboutImg;
+    document.getElementById('about-img').style.display = 'block';
+    document.getElementById('about-placeholder').style.display = 'none';
+  }
+}
+
+function set(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val||'';
+}
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ═══════════════════════════════════════════════
+   BOOKING FORM
+═══════════════════════════════════════════════ */
+function nextStep(from) {
+  if (from === 1) {
+    if (!document.getElementById('f-prenom').value.trim() ||
+        !document.getElementById('f-nom').value.trim() ||
+        !document.getElementById('f-tel').value.trim()) {
+      alert('Veuillez remplir les champs obligatoires (Prénom, Nom, Téléphone).');
+      return;
+    }
+  }
+  if (from === 2 && !selectedService) {
+    alert('Veuillez sélectionner un service.');
+    return;
+  }
+  showStep(from + 1);
+}
+function prevStep(from) { showStep(from - 1); }
+function showStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.form-step').forEach((s,i)=>s.classList.toggle('active', i===n-1));
+  ['fp1','fp2','fp3'].forEach((id,i)=>{
+    const el = document.getElementById(id);
+    el.classList.toggle('active', i===n-1);
+    el.classList.toggle('done', i<n-1);
+  });
+}
+function selectSvc(el, name) {
+  document.querySelectorAll('.svc-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedService = name;
+}
+function selectTime(el) {
+  if (el.classList.contains('taken')) return;
+  document.querySelectorAll('.ts').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = el.textContent;
+}
+async function submitBooking() {
+  const date = document.getElementById('f-date').value;
+  if (!date) { alert('Veuillez choisir une date.'); return; }
+  if (!selectedTime) { alert('Veuillez choisir un créneau horaire.'); return; }
+
+  const ref = 'RDV-' + Date.now().toString(36).toUpperCase().slice(-6);
+  const apt = {
+    id: ref,
+    prenom: document.getElementById('f-prenom').value.trim(),
+    nom: document.getElementById('f-nom').value.trim(),
+    tel: document.getElementById('f-tel').value.trim(),
+    email: document.getElementById('f-email').value.trim(),
+    age: document.getElementById('f-age').value.trim(),
+    msg: document.getElementById('f-msg').value.trim(),
+    service: selectedService,
+    date: date,
+    time: selectedTime,
+    pref: document.getElementById('f-pref').value,
+    status: 'new',
+    createdAt: new Date().toISOString()
+  };
+
+  // ── Save to Firebase (real database — works from ALL devices) ──
+  try {
+    await fetch(`${FIREBASE_URL}/appointments/${ref}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(apt)
+    });
+  } catch(e) { /* silent */ }
+
+  // ── Also keep locally ──
+  D.appointments.unshift(apt);
+  persist();
+
+  document.getElementById('book-form').style.display = 'none';
+  document.getElementById('form-progress').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+  document.getElementById('success-name').textContent = apt.prenom + ' ' + apt.nom;
+  document.getElementById('success-ref').textContent = ref;
+  updateAptBadge();
+}
+function resetForm() {
+  currentStep = 1; selectedService = ''; selectedTime = '';
+  document.getElementById('book-form').reset();
+  document.getElementById('book-form').style.display = 'block';
+  document.getElementById('form-progress').style.display = 'flex';
+  document.getElementById('form-success').style.display = 'none';
+  showStep(1);
+  document.querySelectorAll('.svc-opt').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('.ts').forEach(t=>t.classList.remove('selected'));
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — LOGIN
+═══════════════════════════════════════════════ */
+function openAdmin() {
+  document.getElementById('adm-overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmin() {
+  document.getElementById('adm-overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function doLogin() {
+  const u = document.getElementById('li-user').value.trim();
+  const p = document.getElementById('li-pass').value;
+  if (u === 'admin' && p === adminPass) {
+    document.getElementById('adm-login').style.display = 'none';
+    document.getElementById('adm-panel').classList.add('show');
+    fillAdmFields();
+    renderAdmSvc();
+    renderAdmRev();
+    renderAdmAtout();
+    renderAptTable();
+    updateDashStats();
+    fetchNetlify(); // auto-sync Firebase on login
+  } else {
+    document.getElementById('li-err').style.display = 'block';
+    setTimeout(()=>document.getElementById('li-err').style.display='none', 3000);
+  }
+}
+function doLogout() {
+  document.getElementById('adm-login').style.display = 'flex';
+  document.getElementById('adm-panel').classList.remove('show');
+  document.getElementById('li-user').value = '';
+  document.getElementById('li-pass').value = '';
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — TABS
+═══════════════════════════════════════════════ */
+const tabMeta = {
+  dashboard:  ['Tableau de Bord','Vue d\'ensemble de votre cabinet'],
+  appointments:['Rendez-vous','Gérer et suivre les demandes de rendez-vous'],
+  hero:       ['Page d\'Accueil','Modifier le titre et la description'],
+  about:      ['À Propos','Modifier le texte sur le médecin'],
+  services:   ['Services','Gérer vos services dentaires'],
+  reviews:    ['Avis Patients','Modifier les témoignages'],
+  contact:    ['Contact','Téléphone, adresse et horaires'],
+  images:     ['Images & Photos','Uploader vos photos'],
+  settings:   ['Paramètres','Réglages généraux et sécurité']
+};
+function showTab(id, el) {
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('show'));
+  document.querySelectorAll('.adm-ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('show');
+  el.classList.add('active');
+  document.getElementById('adm-title').textContent = tabMeta[id][0];
+  document.getElementById('adm-sub').textContent = tabMeta[id][1];
+  if (id==='appointments') { renderAptTable(); fetchNetlify(); }
+  if (id==='dashboard') updateDashStats();
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — FILL FIELDS
+═══════════════════════════════════════════════ */
+function fillAdmFields() {
+  const m = {
+    'a-badge':'badge','a-h1':'h1','a-desc':'desc',
+    'a-cta1':'cta1','a-cta2':'cta2',
+    'a-rating':'rating','a-rcount':'rcount',
+    'a-rating-big':'ratingBig','a-rcount2':'rcount2',
+    'a-abt-title':'abtTitle','a-abt-p1':'abtP1','a-abt-quote':'abtQuote',
+    'a-c1t':'c1t','a-c1p':'c1p','a-c2t':'c2t','a-c2p':'c2p','a-c3t':'c3t','a-c3p':'c3p',
+    'a-phone':'phone','a-email':'email','a-website':'website','a-address':'address',
+    'a-hours':'hours','a-hours2':'hours2',
+    'a-bk-title':'bkTitle','a-bk-desc':'bkDesc',
+    'a-site-name':'siteName','a-copyright':'copyright'
+  };
+  Object.entries(m).forEach(([id,k])=>{
+    const el = document.getElementById(id);
+    if (el && D[k]!==undefined) el.value = D[k];
+  });
+  document.getElementById('dash-pass-show').textContent = adminPass;
+  // Load saved Getform config
+  const ge = localStorage.getItem('getform_endpoint');
+  const ga = localStorage.getItem('getform_apikey');
+  if (ge) document.getElementById('a-getform-endpoint').value = ge;
+  if (ga) document.getElementById('a-getform-apikey').value = ga;
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — SAVE
+═══════════════════════════════════════════════ */
+function saveAll() {
+  const m = {
+    'a-badge':'badge','a-h1':'h1','a-desc':'desc',
+    'a-cta1':'cta1','a-cta2':'cta2',
+    'a-rating':'rating','a-rcount':'rcount',
+    'a-rating-big':'ratingBig','a-rcount2':'rcount2',
+    'a-abt-title':'abtTitle','a-abt-p1':'abtP1','a-abt-quote':'abtQuote',
+    'a-c1t':'c1t','a-c1p':'c1p','a-c2t':'c2t','a-c2p':'c2p','a-c3t':'c3t','a-c3p':'c3p',
+    'a-phone':'phone','a-email':'email','a-website':'website','a-address':'address',
+    'a-hours':'hours','a-hours2':'hours2',
+    'a-bk-title':'bkTitle','a-bk-desc':'bkDesc',
+    'a-site-name':'siteName','a-copyright':'copyright'
+  };
+  Object.entries(m).forEach(([id,k])=>{
+    const el = document.getElementById(id); if (el) D[k] = el.value;
+  });
+  const msg = document.getElementById('adm-saved');
+  msg.textContent = '⏳ Sauvegarde...';
+  msg.style.display = 'flex';
+  persist().then(()=>{
+    renderSite();
+    msg.textContent = '✅ Sauvegardé sur tous les appareils !';
+    setTimeout(()=>{ msg.style.display='none'; msg.textContent='✅ Sauvegardé !'; }, 3000);
+  }).catch(()=>{
+    renderSite();
+    msg.textContent = '⚠️ Sauvegarde locale seulement';
+    setTimeout(()=>msg.style.display='none', 3000);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — SERVICES
+═══════════════════════════════════════════════ */
+const svcIcons = ['🦷','✨','😁','🏥','🔩','👶','💊','🩺','🔬','💉'];
+function renderAdmSvc() {
+  document.getElementById('adm-svc-list').innerHTML = D.services.map((s,i)=>`
+    <div class="adm-item">
+      <div class="adm-item-top">
+        <div class="adm-item-label">Service ${i+1} — ${esc(s.title)}</div>
+        <button class="adm-del" onclick="delSvc(${i})">Supprimer</button>
+      </div>
+      <div class="ag3">
+        <div class="afield"><label>Icône</label>
+          <select class="asel" onchange="D.services[${i}].icon=this.value;renderSite()">
+            ${svcIcons.map(ic=>`<option value="${ic}" ${s.icon===ic?'selected':''}>${ic}</option>`).join('')}
+          </select>
+        </div>
+        <div class="afield" style="grid-column:span 2"><label>Titre</label>
+          <input class="ai" value="${esc(s.title)}" oninput="D.services[${i}].title=this.value;renderSite()"/>
+        </div>
+      </div>
+      <div class="afield"><label>Description</label>
+        <textarea class="at" oninput="D.services[${i}].desc=this.value;renderSite()">${esc(s.desc)}</textarea>
+      </div>
+    </div>`).join('');
+}
+function addSvc() {
+  D.services.push({title:'Nouveau Service', desc:'Description du service...', icon:'🦷'});
+  renderAdmSvc(); renderSite(); persist();
+}
+function delSvc(i) {
+  if (confirm('Supprimer ce service ?')) { D.services.splice(i,1); renderAdmSvc(); renderSite(); persist(); }
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — REVIEWS
+═══════════════════════════════════════════════ */
+function renderAdmRev() {
+  document.getElementById('adm-rev-list').innerHTML = D.reviews.map((r,i)=>`
+    <div class="adm-item">
+      <div class="adm-item-top">
+        <div class="adm-item-label">Avis ${i+1} — ${esc(r.author)}</div>
+        <button class="adm-del" onclick="delRev(${i})">Supprimer</button>
+      </div>
+      <div class="ag2">
+        <div class="afield"><label>Auteur</label>
+          <input class="ai" value="${esc(r.author)}" oninput="D.reviews[${i}].author=this.value;renderSite()"/>
+        </div>
+        <div class="afield"><label>Date (ex: il y a 2 mois)</label>
+          <input class="ai" value="${esc(r.date||'')}" oninput="D.reviews[${i}].date=this.value;renderSite()"/>
+        </div>
+      </div>
+      <div class="afield"><label>Texte de l'avis</label>
+        <textarea class="at" oninput="D.reviews[${i}].text=this.value;renderSite()">${esc(r.text)}</textarea>
+      </div>
+      <div class="afield"><label>Note (1–5)</label>
+        <input class="ai" type="number" min="1" max="5" value="${r.rating}" style="max-width:100px" oninput="D.reviews[${i}].rating=Math.min(5,Math.max(1,parseInt(this.value)||5));renderSite()"/>
+      </div>
+    </div>`).join('');
+}
+function addRev() {
+  D.reviews.push({text:'« Excellent praticien, je recommande ! »', author:'Patient', date:'récemment', rating:5});
+  renderAdmRev(); renderSite(); persist();
+}
+function delRev(i) {
+  if (confirm('Supprimer cet avis ?')) { D.reviews.splice(i,1); renderAdmRev(); renderSite(); persist(); }
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — ABOUT CARDS (ATOUTS)
+═══════════════════════════════════════════════ */
+const atoutIcons = ['🏆','⭐','❤️','✅','💡','🎯','🔬','💊','🩺','🤝','💎','🌟'];
+function renderAdmAtout() {
+  if (!D.atouts) D.atouts = [
+    {icon:'🏆', t: D.c1t||'Excellence Clinique', p: D.c1p||''},
+    {icon:'⭐', t: D.c2t||'Satisfaction Garantie', p: D.c2p||''},
+    {icon:'❤️', t: D.c3t||'Accueil Chaleureux', p: D.c3p||''}
+  ];
+  document.getElementById('adm-atout-list').innerHTML = D.atouts.map((a,i)=>`
+    <div class="adm-item">
+      <div class="adm-item-top">
+        <div class="adm-item-label">Atout ${i+1} — ${esc(a.t)}</div>
+        <button class="adm-del" onclick="delAtout(${i})">Supprimer</button>
+      </div>
+      <div class="ag3">
+        <div class="afield"><label>Icône</label>
+          <select class="asel" onchange="D.atouts[${i}].icon=this.value;renderSite()">
+            ${atoutIcons.map(ic=>`<option value="${ic}" ${a.icon===ic?'selected':''}>${ic}</option>`).join('')}
+          </select>
+        </div>
+        <div class="afield" style="grid-column:span 2"><label>Titre</label>
+          <input class="ai" value="${esc(a.t)}" oninput="D.atouts[${i}].t=this.value;renderSite()"/>
+        </div>
+      </div>
+      <div class="afield"><label>Description</label>
+        <textarea class="at" oninput="D.atouts[${i}].p=this.value;renderSite()">${esc(a.p)}</textarea>
+      </div>
+    </div>`).join('');
+}
+function addAtout() {
+  if (!D.atouts) D.atouts = [];
+  D.atouts.push({icon:'🏆', t:'Nouvel Atout', p:'Description de cet atout...'});
+  renderAdmAtout(); renderSite(); persist();
+}
+function delAtout(i) {
+  if (confirm('Supprimer cette carte atout ?')) { D.atouts.splice(i,1); renderAdmAtout(); renderSite(); persist(); }
+}
+
+/* ═══════════════════════════════════════════════
+   ADMIN — APPOINTMENTS
+═══════════════════════════════════════════════ */
+function renderAptTable() {
+  const search = (document.getElementById('apt-search')||{value:''}).value.toLowerCase();
+  const sFilter = (document.getElementById('apt-status-filter')||{value:''}).value;
+  const from = (document.getElementById('apt-from')||{value:''}).value;
+  const to = (document.getElementById('apt-to')||{value:''}).value;
+
+  let apts = [...D.appointments];
+  if (search) apts = apts.filter(a=>
+    (a.prenom+' '+a.nom).toLowerCase().includes(search) ||
+    a.tel.includes(search) || (a.email||'').toLowerCase().includes(search) ||
+    (a.id||'').toLowerCase().includes(search)
+  );
+  if (sFilter) apts = apts.filter(a=>a.status===sFilter);
+  if (from) apts = apts.filter(a=>a.date>=from);
+  if (to) apts = apts.filter(a=>a.date<=to);
+
+  const tbody = document.getElementById('apt-tbody');
+  const empty = document.getElementById('apt-empty');
+
+  if (!apts.length) {
+    tbody.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+
+  tbody.innerHTML = apts.map(a=>`
+    <tr>
+      <td style="font-size:.75rem;color:var(--text-l);font-weight:600">${a.id}</td>
+      <td>
+        <div class="apt-name">${esc(a.prenom)} ${esc(a.nom)}</div>
+        <div style="font-size:.75rem;color:var(--text-l)">${a.age?a.age+' ans':''}</div>
+      </td>
+      <td>
+        <div style="font-size:.82rem;font-weight:600;color:var(--blue)">${esc(a.tel)}</div>
+        <div style="font-size:.75rem;color:var(--text-l)">${esc(a.email||'—')}</div>
+      </td>
+      <td><span class="apt-svc">🦷 ${esc(a.service||'—')}</span></td>
+      <td>
+        <div><span class="apt-time">📅 ${a.date||'—'}</span></div>
+        <div style="margin-top:.3rem"><span class="apt-time" style="background:var(--teal-pale);color:var(--teal-d)">🕐 ${esc(a.time||'—')}</span></div>
+      </td>
+      <td><span class="apt-badge ${a.status}">${statusLabel(a.status)}</span></td>
+      <td>
+        <div class="apt-actions">
+          <button class="apt-act" onclick="openModal('${a.id}')" title="Voir détails">👁</button>
+          <button class="apt-act" onclick="cycleStatus('${a.id}')" title="Changer statut">🔄</button>
+          <button class="apt-act danger" onclick="deleteApt('${a.id}')" title="Supprimer">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function statusLabel(s) {
+  return {new:'🔔 Nouveau',confirmed:'✅ Confirmé',done:'🏁 Terminé',cancelled:'❌ Annulé'}[s]||s;
+}
+
+function cycleStatus(id) {
+  const order = ['new','confirmed','done','cancelled'];
+  const a = D.appointments.find(x=>x.id===id);
+  if (!a) return;
+  a.status = order[(order.indexOf(a.status)+1)%order.length];
+  persist();
+  renderAptTable();
+  updateDashStats();
+  updateAptBadge();
+}
+
+function deleteApt(id) {
+  if (confirm('Supprimer ce rendez-vous ?')) {
+    D.appointments = D.appointments.filter(a=>a.id!==id);
+    persist();
+    renderAptTable();
+    updateDashStats();
+    updateAptBadge();
+  }
+}
+
+function openModal(id) {
+  const a = D.appointments.find(x=>x.id===id);
+  if (!a) return;
+  currentAptId = id;
+  document.getElementById('amc-body').innerHTML = `
+    <div class="amc-row">
+      <div class="amc-field"><label>Référence</label><span>${a.id}</span></div>
+      <div class="amc-field"><label>Statut</label><span><span class="apt-badge ${a.status}">${statusLabel(a.status)}</span></span></div>
+    </div>
+    <div class="amc-row">
+      <div class="amc-field"><label>Prénom</label><span>${esc(a.prenom)}</span></div>
+      <div class="amc-field"><label>Nom</label><span>${esc(a.nom)}</span></div>
+      <div class="amc-field"><label>Âge</label><span>${a.age||'—'}</span></div>
+    </div>
+    <div class="amc-row">
+      <div class="amc-field"><label>Téléphone</label><span>${esc(a.tel)}</span></div>
+      <div class="amc-field"><label>Email</label><span>${esc(a.email||'—')}</span></div>
+    </div>
+    <div class="amc-row">
+      <div class="amc-field"><label>Service demandé</label><span>${esc(a.service||'—')}</span></div>
+      <div class="amc-field"><label>Préférence contact</label><span>${esc(a.pref||'—')}</span></div>
+    </div>
+    <div class="amc-row">
+      <div class="amc-field"><label>Date souhaitée</label><span>${a.date||'—'}</span></div>
+      <div class="amc-field"><label>Heure souhaitée</label><span>${esc(a.time||'—')}</span></div>
+    </div>
+    ${a.msg?`<div class="amc-field" style="width:100%"><label>Message / Symptômes</label><span style="font-style:italic">${esc(a.msg)}</span></div>`:''}
+    <div class="amc-field" style="width:100%"><label>Date de soumission</label><span>${new Date(a.createdAt).toLocaleString('fr-FR')}</span></div>
+    <div>
+      <div style="font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-l);margin-bottom:.6rem">Changer le statut :</div>
+      <div class="amc-status-row">
+        <button class="status-btn new ${a.status==='new'?'active-status':''}" onclick="setStatus('${a.id}','new')">🔔 Nouveau</button>
+        <button class="status-btn confirmed ${a.status==='confirmed'?'active-status':''}" onclick="setStatus('${a.id}','confirmed')">✅ Confirmé</button>
+        <button class="status-btn done ${a.status==='done'?'active-status':''}" onclick="setStatus('${a.id}','done')">🏁 Terminé</button>
+        <button class="status-btn cancelled ${a.status==='cancelled'?'active-status':''}" onclick="setStatus('${a.id}','cancelled')">❌ Annulé</button>
+      </div>
+    </div>`;
+  document.getElementById('apt-modal').classList.add('show');
+}
+
+function setStatus(id, status) {
+  const a = D.appointments.find(x=>x.id===id);
+  if (a) { a.status = status; persist(); renderAptTable(); updateDashStats(); updateAptBadge(); openModal(id); }
+}
+
+function closeModal() {
+  document.getElementById('apt-modal').classList.remove('show');
+}
+
+function updateDashStats() {
+  const all = D.appointments;
+  document.getElementById('ds-total').textContent = all.length;
+  document.getElementById('ds-new').textContent = all.filter(a=>a.status==='new').length;
+  document.getElementById('ds-done').textContent = all.filter(a=>a.status==='confirmed').length;
+
+  // Recent table in dashboard
+  const recent = [...all].slice(0,5);
+  const el = document.getElementById('dash-recent-table');
+  if (!el) return;
+  if (!recent.length) { el.innerHTML = '<div class="apt-empty"><div class="apt-empty-icon">📭</div><div>Aucun rendez-vous encore.</div></div>'; return; }
+  el.innerHTML = `<div class="apt-table-wrap"><table>
+    <thead><tr><th>Réf</th><th>Patient</th><th>Service</th><th>Date</th><th>Statut</th></tr></thead>
+    <tbody>${recent.map(a=>`<tr>
+      <td style="font-size:.75rem;color:var(--text-l)">${a.id}</td>
+      <td><span class="apt-name">${esc(a.prenom)} ${esc(a.nom)}</span><div style="font-size:.72rem;color:var(--text-l)">${esc(a.tel)}</div></td>
+      <td><span class="apt-svc">🦷 ${esc(a.service||'—')}</span></td>
+      <td><span class="apt-time">📅 ${a.date} ${esc(a.time||'')}</span></td>
+      <td><span class="apt-badge ${a.status}">${statusLabel(a.status)}</span></td>
+    </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function updateAptBadge() {
+  const n = D.appointments.filter(a=>a.status==='new').length;
+  const badge = document.getElementById('new-apt-count');
+  if (badge) { badge.textContent = n; badge.style.display = n ? 'inline' : 'none'; }
+}
+
+/* ═══════════════════════════════════════════════
+   EXPORT CSV
+═══════════════════════════════════════════════ */
+function exportCSV() {
+  const rows = [['Réf','Prénom','Nom','Téléphone','Email','Âge','Service','Date','Heure','Statut','Message','Soumis le']];
+  D.appointments.forEach(a=>{
+    rows.push([a.id,a.prenom,a.nom,a.tel,a.email||'',a.age||'',a.service||'',a.date||'',a.time||'',a.status,a.msg||'',new Date(a.createdAt).toLocaleString('fr-FR')]);
+  });
+  const csv = rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='rdv-drallami-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+/* ═══════════════════════════════════════════════
+   IMAGES
+═══════════════════════════════════════════════ */
+function uploadHeroImg(input) {
+  readImg(input, src=>{
+    D.heroImg = src;
+    document.getElementById('hero-img').src = src;
+    document.getElementById('hero-img-wrap').style.display = 'block';
+    document.getElementById('hero-placeholder').style.display = 'none';
+    document.getElementById('prev-hero').src = src;
+    document.getElementById('prev-hero-wrap').style.display = 'block';
+    try { localStorage.setItem('drallami_heroImg', src); } catch(e){}
+    persist(); // sync to Firebase so all devices see the new image
+  });
+}
+function uploadAboutImg(input) {
+  readImg(input, src=>{
+    D.aboutImg = src;
+    document.getElementById('about-img').src = src;
+    document.getElementById('about-img').style.display = 'block';
+    document.getElementById('about-placeholder').style.display = 'none';
+    document.getElementById('prev-about').src = src;
+    document.getElementById('prev-about-wrap').style.display = 'block';
+    try { localStorage.setItem('drallami_aboutImg', src); } catch(e){}
+    persist(); // sync to Firebase so all devices see the new image
+  });
+}
+function readImg(input, cb) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => cb(e.target.result);
+  reader.readAsDataURL(file);
+}
+
+/* ═══════════════════════════════════════════════
+   FIREBASE SYNC
+═══════════════════════════════════════════════ */
+async function fetchNetlify() {
+  const msg = document.getElementById('netlify-msg');
+  msg.style.display = 'block';
+  msg.style.color = 'var(--text-m)';
+  msg.textContent = '⏳ Chargement depuis Firebase...';
+
+  try {
+    const res = await fetch(`${FIREBASE_URL}/appointments.json`);
+    if (!res.ok) throw new Error('Connexion Firebase échouée.');
+    const data = await res.json();
+
+    if (!data) {
+      msg.style.color = 'var(--teal)';
+      msg.textContent = '✅ Connecté à Firebase. Aucun rendez-vous encore.';
+      return;
+    }
+
+    let added = 0;
+    Object.values(data).forEach(apt => {
+      if (apt && apt.id && !D.appointments.find(a => a.id === apt.id)) {
+        D.appointments.unshift(apt);
+        added++;
+      }
+    });
+
+    D.appointments.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    persist(); renderAptTable(); updateDashStats(); updateAptBadge();
+    msg.style.color = 'var(--teal)';
+    msg.textContent = `✅ Synchronisé ! ${added} nouveau(x) importé(s). Total: ${D.appointments.length} rendez-vous.`;
+  } catch(e) {
+    msg.style.color = 'var(--rose)';
+    msg.textContent = '❌ Erreur : ' + e.message;
+  }
+}
+
+function saveNetlifyConfig() {
+  const url = (document.getElementById('a-firebase-url')||{}).value?.trim();
+  if (url) {
+    localStorage.setItem('firebase_url', url);
+    FIREBASE_URL = url;
+  }
+  const msg = document.getElementById('netlify-cfg-msg');
+  msg.style.color = 'var(--text-m)';
+  msg.textContent = '⏳ Test de connexion Firebase...';
+  // Try loading from new URL
+  fetch(`${FIREBASE_URL}/sitedata.json`).then(r=>{
+    msg.style.color = 'var(--teal)';
+    msg.textContent = r.ok ? '✓ URL Firebase sauvegardée et connectée !' : '⚠ URL sauvegardée mais connexion échouée.';
+    setTimeout(()=>msg.textContent='', 4000);
+  }).catch(()=>{
+    msg.style.color = 'var(--rose)';
+    msg.textContent = '❌ Impossible de joindre Firebase. Vérifiez l\'URL.';
+    setTimeout(()=>msg.textContent='', 5000);
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   CHANGE PASSWORD
+═══════════════════════════════════════════════ */
+function changePass() {
+  const np = document.getElementById('a-newpass').value;
+  const cp = document.getElementById('a-confpass').value;
+  const msg = document.getElementById('pass-msg');
+  if (!np) { msg.style.color='var(--rose)'; msg.textContent='⚠ Entrez un mot de passe.'; return; }
+  if (np!==cp) { msg.style.color='var(--rose)'; msg.textContent='⚠ Les mots de passe ne correspondent pas.'; return; }
+  adminPass = np;
+  localStorage.setItem('drallami_pass', np);
+  document.getElementById('dash-pass-show').textContent = np;
+  msg.style.color='var(--teal)'; msg.textContent='✓ Mis à jour !';
+  setTimeout(()=>msg.textContent='', 3000);
+}
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>10);
+});
+
+/* ═══════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════ */
+(async function() {
+  await loadStorage();
+  loadImages();
+  renderSite();
+  updateAptBadge();
+})();
+
+// Set min date for booking
+const today = new Date().toISOString().split('T')[0];
+const fdate = document.getElementById('f-date');
+if (fdate) fdate.min = today;
+</script>
+</body>
+</html>
